@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotorPortal – wkrótce</title>
+<meta name="description" content="MotorPortal – portal dla prawdziwych fanów motocykli i quadów. Portal jest w budowie, zapraszamy ponownie za jakiś czas.">
+<meta name="theme-color" content="#0A0D2C">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Saira:ital,wght@1,800&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0A0D2C;        /* granat z makiety fioletowej */
+  --accent: #7B2FF7;    /* fiolet – jedyny akcent */
+  --text: #FFFFFF;
+  --muted: #9AA0C8;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* Logo stoi dokładnie w środku ekranu; napis wysuwa się pod nim i nie przesuwa logo. */
+.stage {
+  position: relative;
+  width: min(640px, calc(100vw - 32px));
+  outline: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Poświata za logo – niewidoczna, dopóki kursor nie najedzie na logo. */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: -20% -15%;
+  background: radial-gradient(closest-side, rgba(123, 47, 247, 0.45), rgba(123, 47, 247, 0.12) 55%, transparent 75%);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.6s ease, transform 0.8s ease;
+  pointer-events: none;
+}
+
+.logo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(0.32) saturate(0.5);
+  transition: filter 0.6s ease, transform 0.6s ease;
+  animation: breathe 5s ease-in-out infinite;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.message {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: min(560px, calc(100vw - 32px));
+  margin-top: 28px;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, -10px);
+  transition: opacity 0.5s ease 0.1s, transform 0.5s ease 0.1s;
+  pointer-events: none;
+}
+
+.message h1 {
+  margin: 0 0 10px;
+  font-family: Saira, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(22px, 4vw, 32px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.message p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(15px, 2.2vw, 17px);
+  line-height: 1.55;
+}
+
+.message .soon {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 4px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: #C9A8FF;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Rozjaśnienie: kursor, klawiatura (Tab) albo dotknięcie na telefonie. */
+.stage:hover .logo,
+.stage:focus-visible .logo,
+.stage.active .logo {
+  animation: none;
+  filter: brightness(1.08) saturate(1.1)
+          drop-shadow(0 0 18px rgba(123, 47, 247, 0.75))
+          drop-shadow(0 0 48px rgba(123, 47, 247, 0.35));
+  transform: scale(1.03);
+}
+
+.stage:hover::before,
+.stage:focus-visible::before,
+.stage.active::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.stage:hover .message,
+.stage:focus-visible .message,
+.stage.active .message {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Przygaszone logo lekko „oddycha”, żeby zachęcić do najechania. */
+@keyframes breathe {
+  0%, 100% { filter: brightness(0.30) saturate(0.5); }
+  50%      { filter: brightness(0.40) saturate(0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo { animation: none; }
+  .logo, .message, .stage::before { transition-duration: 0.01s; }
+}
+</style>
+</head>
+<body>
+
+<main class="stage" tabindex="0" aria-describedby="message">
+  <picture>
+    <source srcset="logo.webp" type="image/webp">
+    <img class="logo" src="logo.png" width="1200" height="600" alt="MotorPortal" draggable="false">
+  </picture>
+
+  <div class="message" id="message">
+    <span class="soon">Wkrótce</span>
+    <h1>Portal dla prawdziwych fanów motocykli i quadów</h1>
+    <p>Już niedługo ogłoszenia motocykli, quadów, części, akcesoria motocyklowe i wiele, wiele więcej,
+       wszystko to w jednym miejscu. Zapraszamy ponownie za jakiś czas.</p>
+  </div>
+</main>
+
+<script>
+  // Na ekranach dotykowych nie ma najechania kursorem – dotknięcie logo przełącza rozjaśnienie.
+  var stage = document.querySelector('.stage');
+  stage.addEventListener('pointerup', function (e) {
+    if (e.pointerType !== 'mouse') stage.classList.toggle('active');
+  });
+</script>
+</body>
+</html>
